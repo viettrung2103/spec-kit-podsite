@@ -1,50 +1,41 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: unknown → 1.0.0
+Modified principles: placeholder template → static web minimum requirements
+Added sections: Additional Constraints, Development Workflow
+Removed sections: none
+Templates requiring updates: ⚠ pending (check plan/spec/tasks templates for static site alignment)
+Follow-up TODOs: none
+-->
+
+# podsite Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Static Delivery
+All site content and user-facing pages MUST be built as static artifacts before deployment. No runtime server rendering or application backend is required for core page delivery. The site MUST be served from a static host or CDN with versioned build outputs.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Minimal Client-side Behavior
+The site MUST work with core content rendered without JavaScript. Client-side scripts are allowed only for progressive enhancement, optional interactivity, or external integrations. Critical page content MUST remain accessible in the static build.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Performance-first by Default
+Every page MUST be optimized for fast static delivery: use compressed assets, efficient caching, and minimized CSS/JS. Images and media MUST be sized appropriately, and build output SHOULD avoid unnecessary runtime bundles.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Accessibility and Usability
+Static pages MUST follow basic accessibility principles: semantic markup, keyboard navigability, and readable structure. The site MUST be usable on modern desktop and mobile browsers without relying on nonstandard features.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Reproducible Build & Deployment
+The build process MUST be deterministic and tracked by lockfiles. Builds MUST be validated locally or in CI before deployment. Deployment flows MUST target static hosting platforms or storage-backed CDN endpoints.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
+Technology choices MUST support a static web workflow. Any framework or generator used MUST produce prebuilt HTML/CSS/JS outputs rather than requiring a persistent server runtime. External services may only be consumed as client-side requests or prebuilt integrations.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Changes MUST be validated by a complete local or CI build. Pull requests MUST include a static build check and, where available, a preview or deployment validation step. Content updates and site configuration changes MUST be reviewed together to ensure static compatibility.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution defines the governing rules for static site decisions in `podsite`. Amendments MUST be proposed by PR and documented with the change rationale. Major changes to delivery or deployment rules MUST be approved before merge.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Compliance reviews MUST verify that changes preserve static build behavior, do not introduce runtime-only dependencies, and uphold performance and accessibility expectations.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-05 | **Last Amended**: 2026-05-05
